@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Crystal 璞雅水晶 — 高品質天然水晶專門店</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', '"Noto Sans TC"', 'serif'],
+          },
+          colors: {
+            aurelia: {
+              dark: '#0E1726',
+              navy: '#162438',
+              slateblue: '#658DA6',
+              mist: '#F4F8FB',
+              gold: '#D97706'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      background-color: #F4F8FB;
+      color: #0F172A;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .crystal-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 6px 24px -6px rgba(14, 23, 38, 0.07);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .crystal-card:hover {
+      transform: translateY(-5px);
+      border-color: #658DA6;
+      box-shadow: 0 20px 40px -12px rgba(101, 141, 166, 0.25);
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .animate-slide-in { animation: slideInRight 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.24s ease-out forwards; }
+    @keyframes cartBounce {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.24) rotate(-5deg); }
+      55% { transform: scale(0.92) rotate(3deg); }
+      80% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .animate-cart-bounce { animation: cartBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+</head>
+<body class="antialiased selection:bg-aurelia-slateblue selection:text-white">
+
+  <!-- Top Store Address & WhatsApp Banner -->
+  <div class="bg-aurelia-dark text-slate-200 text-xs py-2 px-3 sm:px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 truncate">
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-black bg-aurelia-slateblue text-white tracking-wider shrink-0">門市地址</span>
+        <span class="truncate">九龍佐敦彌敦道240-252號立信大廈地下17號鋪 · 高品質天然水晶</span>
+      </div>
+      <a href="https://wa.me/85290906681" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-bold shrink-0">
+        <span>WhatsApp 查詢：90906681</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-aurelia-dark/95 backdrop-blur-md border-b border-slate-800 text-white shadow-xl shadow-slate-950/20">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand Identity -->
+      <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-aurelia-slateblue p-0.5 shadow-lg shadow-sky-900/30 shrink-0 overflow-hidden flex items-center justify-center">
+          <img
+            id="brandLogoImg"
+            src=""
+            alt="Aurelia Crystal 璞雅水晶 Logo"
+            class="w-full h-full object-cover rounded-full hidden"
+            onerror="handleSmartImgError(this)"
+          />
+          <div class="fallback-graphic w-full h-full rounded-full bg-aurelia-slateblue flex flex-col items-center justify-center text-white leading-none px-1 text-center">
+            <span class="font-serif italic text-[11px] sm:text-xs font-bold tracking-tight">Aurelia</span>
+            <span class="text-[7px] sm:text-[8px] tracking-widest opacity-90 mt-0.5">璞雅水晶</span>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span class="text-base sm:text-xl font-black tracking-tight text-white">Aurelia Crystal</span>
+            <span class="text-xs sm:text-sm font-bold text-sky-300">璞雅水晶</span>
+          </div>
+          <div id="syncStatusBadge" class="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-slate-300 font-medium leading-tight mt-0.5 truncate">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+            <span class="truncate">@aureliacrystal_hk · 正在同步雲端目錄...</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Search Bar (Search by ID or Spec) -->
+      <div class="hidden md:flex flex-1 max-w-md mx-3">
+        <div class="relative w-full">
+          <input
+            type="text"
+            id="desktopSearchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="輸入產品編號搜尋 (例: CRYS-001, BRAC-001)..."
+            class="w-full bg-slate-900/90 border border-slate-700 text-white placeholder-slate-400 text-sm rounded-xl pl-10 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-aurelia-slateblue focus:border-transparent transition"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a
+          href="https://wa.me/85290906681"
+          target="_blank"
+          rel="noopener"
+          class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-white bg-emerald-950/70 hover:bg-emerald-800 px-3 py-2.5 rounded-xl border border-emerald-700/60 transition"
+        >
+          <span>WhatsApp 90906681</span>
+        </a>
+
+        <button
+          onclick="syncCatalogSilently(true)"
+          title="同步雲端資料夾新圖片與庫存"
+          class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-200 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 sm:px-3 py-2.5 rounded-xl border border-slate-700 transition active:scale-95"
+        >
+          <svg id="syncBtnIcon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+          <span class="hidden sm:inline">同步圖片</span>
+        </button>
+
+        <button
+          id="headerCartBtn"
+          onclick="toggleCartDrawer(true)"
+          class="relative inline-flex items-center gap-1.5 sm:gap-2 bg-aurelia-slateblue hover:bg-sky-600 text-white font-black text-xs sm:text-sm px-3 sm:px-4 py-2.5 rounded-xl shadow-lg shadow-sky-900/30 transition active:scale-95"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+          <span>購物車</span>
+          <span id="cartBadge" class="bg-aurelia-dark text-sky-200 text-[11px] sm:text-xs font-black px-1.5 sm:px-2 py-0.5 rounded-full min-w-[20px] sm:min-w-[22px] text-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Store Info Hero Section -->
+  <section class="relative bg-gradient-to-br from-aurelia-dark via-aurelia-navy to-slate-900 text-white overflow-hidden border-b border-slate-800">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -top-24 -right-16 w-[420px] h-[420px] bg-aurelia-slateblue/20 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-16 w-[380px] h-[380px] bg-sky-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-9">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-aurelia-slateblue/25 text-sky-200 border border-sky-400/30">
+              Aurelia Crystal 璞雅水晶 · @aureliacrystal_hk
+            </span>
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+              高品質天然水晶
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
+            天然水晶及水晶鏈珍藏館
+          </h1>
+          <div class="space-y-1 text-xs sm:text-sm text-slate-300">
+            <p><strong class="text-white">門市地址：</strong>九龍佐敦彌敦道240-252號立信大廈地下17號鋪</p>
+            <p><strong class="text-white">WhatsApp 聯絡：</strong><a href="https://wa.me/85290906681" target="_blank" class="text-emerald-400 underline font-bold">90906681</a>（可預約門市鑑賞或查詢實物細節）</p>
+          </div>
+        </div>
+
+        <!-- Accepted Payment Methods Showcase (Icons synced from 'other image' folder) -->
+        <div class="lg:col-span-5 bg-slate-900/80 backdrop-blur-md border border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-xl">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">支援多種付款方式</span>
+            <span class="text-[11px] text-slate-400">Visa / Master / PayMe / FPS / Alipay</span>
+          </div>
+          <div id="heroPaymentBadges" class="grid grid-cols-5 gap-2">
+            <div data-hero-pay="visa" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center h-14 shadow-sm">
+              <img src="" alt="Visa" class="max-h-7 max-w-full object-contain hidden" onerror="handleSmartImgError(this)" />
+              <span class="fallback-graphic text-[11px] font-black text-blue-900">VISA</span>
+            </div>
+            <div data-hero-pay="master" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center h-14 shadow-sm">
+              <img src="" alt="Master" class="max-h-7 max-w-full object-contain hidden" onerror="handleSmartImgError(this)" />
+              <span class="fallback-graphic text-[11px] font-black text-orange-600">Master</span>
+            </div>
+            <div data-hero-pay="payme" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center h-14 shadow-sm">
+              <img src="" alt="PayMe" class="max-h-7 max-w-full object-contain hidden" onerror="handleSmartImgError(this)" />
+              <span class="fallback-graphic text-[11px] font-black text-rose-600">PayMe</span>
+            </div>
+            <div data-hero-pay="fps" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center h-14 shadow-sm">
+              <img src="" alt="FPS" class="max-h-7 max-w-full object-contain hidden" onerror="handleSmartImgError(this)" />
+              <span class="fallback-graphic text-[11px] font-black text-amber-600">FPS</span>
+            </div>
+            <div data-hero-pay="alipay" class="bg-white rounded-xl p-2 flex flex-col items-center justify-center h-14 shadow-sm">
+              <img src="" alt="Alipay" class="max-h-7 max-w-full object-contain hidden" onerror="handleSmartImgError(this)" />
+              <span class="fallback-graphic text-[11px] font-black text-sky-600">Alipay</span>
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+            <span>水晶編號：<strong class="text-sky-300 font-mono">CRYS-001~</strong></span>
+            <span>水晶鏈編號：<strong class="text-amber-300 font-mono">BRAC-001~</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Category & Filter Bar -->
+  <section class="sticky top-16 sm:top-20 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 space-y-2.5">
+      <!-- Primary Category Tabs: 全部 / 水晶 (CRYS) / 水晶鏈 (BRAC) / 限時優惠 -->
+      <div id="benefitTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+      <!-- Search & Sort Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="relative w-full md:hidden">
+          <input
+            type="text"
+            id="mobileSearchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="輸入編號搜尋 (如 CRYS-001, BRAC-001)..."
+            class="w-full bg-slate-100 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm rounded-xl pl-9 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-aurelia-slateblue"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
+          <select id="sortFilter" onchange="applyFilters()" class="w-full sm:w-auto bg-slate-100 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-aurelia-slateblue">
+            <option value="default">排序：編號順序</option>
+            <option value="discount">折扣力度：節省最多優先</option>
+            <option value="asc">優惠價：由低至高 ($ → $$$)</option>
+            <option value="desc">優惠價：由高至低 ($$$ → $)</option>
+          </select>
+
+          <label class="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2 cursor-pointer bg-slate-100 border border-slate-200 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-200/70 transition select-none">
+            <input type="checkbox" id="inStockOnlyToggle" onchange="applyFilters()" class="accent-aurelia-slateblue w-4 h-4 rounded">
+            <span>只顯示現貨</span>
+          </label>
+
+          <button onclick="resetFilters()" class="col-span-2 sm:col-span-1 w-full sm:w-auto text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-950 bg-slate-100 sm:bg-transparent px-3 py-2 rounded-xl hover:bg-slate-200/70 transition">
+            重設篩選
+          </button>
+        </div>
+
+        <div class="text-xs sm:text-sm text-slate-500 font-medium ml-auto">
+          共顯示 <span id="resultCount" class="font-black text-slate-900">8</span> 件藏品
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Grid -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div id="cardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900 mb-1">找不到符合條件的水晶編號</h3>
+      <p class="text-sm text-slate-500 mb-4">請檢查編號或重設篩選條件。</p>
+      <button onclick="resetFilters()" class="bg-aurelia-slateblue hover:bg-sky-600 text-white text-sm font-extrabold px-5 py-2.5 rounded-xl transition">
+        顯示全部藏品
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-aurelia-dark text-slate-300 border-t border-slate-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+      <div class="space-y-2.5">
+        <div class="font-black text-white text-base tracking-tight">Aurelia Crystal 璞雅水晶</div>
+        <p class="text-slate-400">IG: @aureliacrystal_hk · 高品質天然水晶</p>
+        <p class="text-slate-400">所有商品均以港幣 (HKD) 結算，一物一編號。</p>
+        <div class="pt-1">
+          <a
+            href="https://www.instagram.com/aureliacrystal_hk/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-pink-500 to-purple-600 hover:from-amber-400 hover:via-pink-400 hover:to-purple-500 text-white font-extrabold text-xs shadow-lg shadow-pink-950/30 transition transform hover:-translate-y-0.5 active:scale-95"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+            </svg>
+            <span>追蹤 Instagram (@aureliacrystal_hk)</span>
+          </a>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <div class="font-extrabold text-white text-sm">門市地址及聯絡</div>
+        <p class="text-slate-300">九龍佐敦彌敦道240-252號立信大廈地下17號鋪</p>
+        <p>WhatsApp：<a href="https://wa.me/85290906681" target="_blank" class="text-emerald-400 font-bold underline">90906681</a></p>
+      </div>
+      <div class="space-y-2">
+        <div class="font-extrabold text-white text-sm">接受付款方式</div>
+        <p class="text-slate-300">Visa / Master / PayMe / FPS / Alipay</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal (Identified by Product ID) -->
+  <div id="cardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto animate-fade-up">
+      <div class="bg-aurelia-dark text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="modalDiscountBadge" class="text-[11px] font-black px-2.5 py-0.5 rounded bg-rose-600 text-white tracking-wider">限時優惠</span>
+          <span id="modalCategoryHeaderBadge" class="text-xs font-bold text-sky-300">水晶</span>
+        </div>
+        <button onclick="closeCardModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row items-center gap-5 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+          <div class="relative group shrink-0">
+            <div id="modalVisualPreview" onclick="openImageLightbox()" title="點擊放大檢視高清細節" class="w-56 aspect-[4/3] flex items-center justify-center cursor-zoom-in transition-transform duration-200 group-hover:scale-[1.03]"></div>
+            <button type="button" onclick="openImageLightbox()" class="mt-2 w-full inline-flex items-center justify-center gap-1.5 text-[11px] font-extrabold text-slate-800 bg-slate-200/80 hover:bg-slate-300/80 py-1.5 px-2.5 rounded-xl transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+              <span>點擊放大檢視實物</span>
+            </button>
+          </div>
+
+          <div class="text-center sm:text-left flex-1 space-y-2">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
+              <span id="modalCategoryText" class="inline-block text-[11px] font-extrabold tracking-wider px-2.5 py-0.5 rounded-lg bg-aurelia-dark text-sky-200">水晶</span>
+              <span id="modalBenefitText" class="hidden inline-block text-[11px] font-bold px-2 py-0.5 rounded-lg bg-sky-100 text-sky-900"></span>
+            </div>
+            <!-- Product ID as Primary Title -->
+            <h3 id="modalCardIdTitle" class="text-2xl sm:text-3xl font-mono font-black text-slate-900 tracking-tight">CRYS-001</h3>
+            <p id="modalSpecText" class="text-xs font-semibold text-slate-600 hidden"></p>
+
+            <!-- Original Price & Sale Price -->
+            <div class="pt-1.5 pb-0.5">
+              <div id="modalOrigPriceRow" class="flex items-center justify-center sm:justify-start gap-2 text-xs text-slate-400">
+                <span>原價：</span>
+                <span id="modalOrigPrice" class="line-through font-semibold">$0</span>
+                <span id="modalSavePill" class="bg-rose-100 text-rose-700 font-extrabold px-2 py-0.5 rounded-full text-[10px]">現省 $0</span>
+              </div>
+              <div class="flex items-baseline justify-center sm:justify-start gap-1.5 mt-0.5">
+                <span id="modalSaleLabel" class="text-xs font-bold text-rose-600">優惠價</span>
+                <span id="modalSalePrice" class="text-2xl sm:text-3xl font-black text-rose-600">$0</span>
+                <span class="text-xs font-bold text-slate-400">HKD</span>
+              </div>
+            </div>
+
+            <div id="modalStockBadge" class="pt-0.5"></div>
+          </div>
+        </div>
+
+        <div class="bg-sky-50/80 border border-sky-200 rounded-2xl p-3.5 text-xs text-slate-700 space-y-1">
+          <div class="font-extrabold text-slate-900">門市自取 / 配送及改手圍服務：</div>
+          <p>支援佐敦立信大廈地下17號鋪門市自取或順豐速遞；如需查詢或改手圍，歡迎隨時 WhatsApp <strong>90906681</strong>。</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <button onclick="closeCardModal()" class="w-full sm:w-auto px-5 py-3 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-200/70 transition">
+          返回目錄
+        </button>
+        <button id="modalAddBtn" onclick="confirmAddCardToCart()" class="w-full sm:w-auto bg-aurelia-slateblue hover:bg-sky-600 text-white font-black text-sm px-7 py-3 rounded-xl shadow-lg shadow-sky-900/20 transition active:scale-95 flex items-center justify-center gap-2">
+          <span>加入購物車</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen High-Res Lightbox -->
+  <div id="imageLightbox" class="fixed inset-0 z-[60] hidden flex-col bg-slate-950/95 backdrop-blur-md select-none">
+    <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-aurelia-dark/95 border-b border-slate-800 text-white shrink-0 z-10">
+      <div class="min-w-0 pr-3">
+        <div class="flex items-center gap-2">
+          <span id="lightboxDiscountBadge" class="text-[10px] font-black px-2 py-0.5 rounded bg-rose-600 text-white">優惠中</span>
+          <span id="lightboxIdBadge" class="text-sm font-mono font-black text-sky-300">CRYS-001</span>
+          <span id="lightboxZoomLevel" class="text-xs font-mono font-bold text-emerald-300 bg-emerald-950/80 border border-emerald-700/60 px-2 py-0.5 rounded">100%</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" onclick="adjustLightboxZoom(-0.5)" title="縮小 (-)" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM7 10h6"></path></svg>
+        </button>
+        <button type="button" onclick="resetLightboxZoom()" title="1:1" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-extrabold text-sky-300 border border-slate-700 transition">1:1</button>
+        <button type="button" onclick="adjustLightboxZoom(0.5)" title="放大 (+)" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
+        </button>
+        <div class="w-px h-6 bg-slate-700 mx-0.5"></div>
+        <button type="button" onclick="closeImageLightbox()" title="關閉 (ESC)" class="p-2 rounded-xl bg-rose-600/90 hover:bg-rose-500 text-white transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="lightboxViewport" class="flex-1 relative overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing touch-none">
+      <div id="lightboxTransformWrap" class="transition-transform duration-150 ease-out origin-center flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="High-Res Crystal" class="max-h-[78vh] max-w-[90vw] object-contain rounded-2xl shadow-2xl pointer-events-none" />
+        <div id="lightboxFallbackVisual" class="hidden pointer-events-none"></div>
+      </div>
+    </div>
+
+    <div class="px-4 py-2.5 bg-aurelia-dark/95 border-t border-slate-800 text-center text-[11px] sm:text-xs text-slate-400 shrink-0">
+      滾動滑鼠滾輪或點擊「+ / -」按鈕可放大至 400% 檢視水晶細節；放大後可按住拖曳移動。
+    </div>
+  </div>
+
+  <!-- Slide-over Shopping Cart Drawer -->
+  <div id="cartDrawerOverlay" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm justify-end">
+    <div class="bg-white w-full max-w-lg h-full flex flex-col shadow-2xl animate-slide-in">
+      <div class="bg-aurelia-dark text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+          <h3 class="text-lg font-black">Aurelia Crystal 購物車</h3>
+        </div>
+        <button onclick="toggleCartDrawer(false)" class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+        <!-- Order Confirmation Receipt -->
+        <div id="orderReceiptCard" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-5 space-y-3 shadow-sm animate-fade-up">
+          <div class="flex items-center gap-2 text-emerald-800 font-black text-base">
+            <svg class="w-6 h-6 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span>訂單已確認！已為您預留編號</span>
+          </div>
+          <pre id="orderReceiptText" class="text-xs text-slate-800 bg-white p-3.5 rounded-xl border border-emerald-200 whitespace-pre-wrap font-mono leading-relaxed"></pre>
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <button onclick="copyOrderReceipt()" class="text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white px-3.5 py-2 rounded-xl transition">
+              複製訂單明細
+            </button>
+            <a id="whatsappReceiptLink" href="https://wa.me/85290906681" target="_blank" rel="noopener" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl transition">
+              WhatsApp 傳送給店主 (90906681)
+            </a>
+          </div>
+        </div>
+
+        <div id="cartItemsList" class="space-y-3"></div>
+
+        <!-- Customer Checkout Form with all 5 Payment Methods (Visa / Master / PayMe / FPS / Alipay) -->
+        <div id="checkoutFormSection" class="hidden pt-4 border-t border-slate-200 space-y-4">
+          <h4 class="text-sm font-black text-slate-900">顧客聯絡及取貨資料</h4>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">聯絡人姓名 <span class="text-rose-500">*</span></label>
+              <input type="text" id="custName" placeholder="請輸入您的稱呼" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-aurelia-slateblue" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">聯絡電話 (WhatsApp) <span class="text-rose-500">*</span></label>
+              <input type="tel" id="custPhone" placeholder="例如：9090 6681" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-aurelia-slateblue" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">取貨方式 / 手圍備註</label>
+              <textarea id="custNote" rows="2" placeholder="例如：佐敦立信大廈門市自取 / 順豐到付 / 淨手圍 15cm..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-aurelia-slateblue"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">選擇付款方式 <span class="text-rose-500">*</span></label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <button type="button" onclick="selectPayment('Visa')" data-pay="Visa" data-icon-key="visa" class="pay-opt flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl border-2 border-aurelia-slateblue bg-sky-50 text-slate-900 font-extrabold text-xs">
+                  <img src="" alt="Visa" class="w-6 h-4 object-contain hidden" onerror="this.style.display='none'" />
+                  <span>Visa</span>
+                </button>
+                <button type="button" onclick="selectPayment('Master')" data-pay="Master" data-icon-key="master" class="pay-opt flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-extrabold text-xs">
+                  <img src="" alt="Master" class="w-6 h-4 object-contain hidden" onerror="this.style.display='none'" />
+                  <span>Master</span>
+                </button>
+                <button type="button" onclick="selectPayment('PayMe')" data-pay="PayMe" data-icon-key="payme" class="pay-opt flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-extrabold text-xs">
+                  <img src="" alt="PayMe" class="w-6 h-4 object-contain hidden" onerror="this.style.display='none'" />
+                  <span>PayMe</span>
+                </button>
+                <button type="button" onclick="selectPayment('FPS')" data-pay="FPS" data-icon-key="fps" class="pay-opt flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-extrabold text-xs">
+                  <img src="" alt="FPS" class="w-6 h-4 object-contain hidden" onerror="this.style.display='none'" />
+                  <span>FPS</span>
+                </button>
+                <button type="button" onclick="selectPayment('Alipay')" data-pay="Alipay" data-icon-key="alipay" class="pay-opt flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-extrabold text-xs">
+                  <img src="" alt="Alipay" class="w-6 h-4 object-contain hidden" onerror="this.style.display='none'" />
+                  <span>Alipay</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Footer -->
+      <div id="cartDrawerFooter" class="hidden bg-slate-50 border-t border-slate-200 p-5 shrink-0 space-y-2.5">
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span>原價總計</span>
+          <span id="cartOriginalTotal" class="line-through font-semibold">$0</span>
+        </div>
+        <div id="cartSavingsRow" class="flex items-center justify-between text-xs font-extrabold text-rose-600">
+          <span>優惠共節省</span>
+          <span id="cartSavedAmount">-$0</span>
+        </div>
+        <div class="flex items-center justify-between pt-1 border-t border-slate-200">
+          <span class="text-sm font-black text-slate-800">優惠實付總額 (HKD)</span>
+          <span id="cartTotalAmount" class="text-2xl font-black text-rose-600">$0</span>
+        </div>
+        <button id="submitOrderBtn" onclick="submitOrder()" class="w-full bg-aurelia-slateblue hover:bg-sky-600 text-white font-black text-sm py-3.5 rounded-xl shadow-lg shadow-sky-900/20 transition active:scale-95">
+          確認送出訂單
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CLOUD ENDPOINT & SAMPLE ITEMS (BY PRODUCT ID ONLY: CRYS-xxx & BRAC-xxx)
+    // =========================================================================
+    const CRYSTAL_CLOUD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxRVRxgXf63XRh0ge3MFmXjle7fT9dzsW7KqNuxy1u3xM741ANiK99cu_TLVRgZZaXcqQ/exec';
+
+    const INITIAL_CRYSTALS = [
+      { id: 'CRYS-001', category: '水晶', spec: '高 22cm · 附實木座', benefit: '鎮宅聚財', originalPrice: 4600, salePrice: 3680, imageUrl: '', stock: 1 },
+      { id: 'CRYS-002', category: '水晶', spec: '高 14cm · 天然晶柱', benefit: '和諧磁場', originalPrice: 1680, salePrice: 1280, imageUrl: '', stock: 2 },
+      { id: 'CRYS-003', category: '水晶', spec: '寬 16cm · 晶牙透亮', benefit: '淨化消磁', originalPrice: 1380, salePrice: 980, imageUrl: '', stock: 3 },
+      { id: 'CRYS-004', category: '水晶', spec: '直徑 8.5cm · 晶球', benefit: '圓滿聚氣', originalPrice: 2280, salePrice: 1880, imageUrl: '', stock: 1 },
+      { id: 'BRAC-001', category: '水晶鏈', spec: '10.5mm · 孤品收藏級', benefit: '全能旺運', originalPrice: 3880, salePrice: 2980, imageUrl: '', stock: 1 },
+      { id: 'BRAC-002', category: '水晶鏈', spec: '9.5mm · 潤澤星光', benefit: '招桃花人緣', originalPrice: 1280, salePrice: 880, imageUrl: '', stock: 3 },
+      { id: 'BRAC-003', category: '水晶鏈', spec: '12mm · 順髮貓眼', benefit: '正財偏財', originalPrice: 5200, salePrice: 4280, imageUrl: '', stock: 1 },
+      { id: 'BRAC-004', category: '水晶鏈', spec: '10mm · 晶體清透', benefit: '事業貴人', originalPrice: 2680, salePrice: 2180, imageUrl: '', stock: 2 }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & SMART DRIVE IMAGE PROXY
+    // =========================================================================
+    let products = JSON.parse(JSON.stringify(INITIAL_CRYSTALS));
+    let currentCategoryTab = 'all';
+    let searchQuery = '';
+    let activeProduct = null;
+    let cart = [];
+    let selectedPayment = 'Visa';
+
+    const imageBase64Cache = new Map();
+    const imageFetchQueue = [];
+    const queuedFileIds = new Set();
+    let activeWorkers = 0;
+
+    function extractDriveId(url) {
+      if (!url) return '';
+      const trimmed = String(url).trim();
+      const m = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/) || trimmed.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+      return (m && m[1]) ? m[1] : '';
+    }
+
+    function enqueueDriveImageProxy(fileId) {
+      if (!fileId || !CRYSTAL_CLOUD_ENDPOINT || imageBase64Cache.has(fileId) || queuedFileIds.has(fileId)) return;
+      queuedFileIds.add(fileId);
+      imageFetchQueue.push(fileId);
+      processImageProxyQueue();
+    }
+
+    async function processImageProxyQueue() {
+      if (activeWorkers >= 4 || imageFetchQueue.length === 0 || !CRYSTAL_CLOUD_ENDPOINT) return;
+      const fileId = imageFetchQueue.shift();
+      activeWorkers++;
+      try {
+        const hit = sessionStorage.getItem(`ac_img_${fileId}`);
+        if (hit && hit.startsWith('data:image/')) {
+          imageBase64Cache.set(fileId, hit);
+          applyCachedImgToDom(fileId, hit);
+        } else {
+          const res = await fetch(`${CRYSTAL_CLOUD_ENDPOINT}?action=img&id=${encodeURIComponent(fileId)}`);
+          const json = await res.json();
+          if (json && json.status === 'ok' && json.dataUrl) {
+            imageBase64Cache.set(fileId, json.dataUrl);
+            try { sessionStorage.setItem(`ac_img_${fileId}`, json.dataUrl); } catch (e) {}
+            applyCachedImgToDom(fileId, json.dataUrl);
+          }
+        }
+      } catch (err) {
+        console.warn('Image proxy error:', err);
+      } finally {
+        queuedFileIds.delete(fileId);
+        activeWorkers--;
+        processImageProxyQueue();
+      }
+    }
+
+    function applyCachedImgToDom(fileId, dataUrl) {
+      document.querySelectorAll(`img[data-gdrive-id="${fileId}"]`).forEach(img => {
+        img.src = dataUrl;
+        img.style.display = 'block';
+        img.classList.remove('hidden');
+        const fb = img.parentElement ? img.parentElement.querySelector('.fallback-graphic') : null;
+        if (fb) fb.style.display = 'none';
+      });
+    }
+
+    function handleSmartImgError(img) {
+      const fileId = img.getAttribute('data-gdrive-id');
+      const stage = Number(img.getAttribute('data-retry-stage') || '0');
+      if (fileId) {
+        if (imageBase64Cache.has(fileId)) {
+          img.src = imageBase64Cache.get(fileId);
+          return;
+        }
+        enqueueDriveImageProxy(fileId);
+        if (stage === 0) {
+          img.setAttribute('data-retry-stage', '1');
+          img.src = `https://drive.google.com/uc?export=view&id=${fileId}`;
+          return;
+        }
+        if (stage === 1) {
+          img.setAttribute('data-retry-stage', '2');
+          img.src = `https://lh3.googleusercontent.com/d/${fileId}=w800`;
+          return;
+        }
+      }
+      img.style.display = 'none';
+      const fb = img.parentElement ? img.parentElement.querySelector('.fallback-graphic') : null;
+      if (fb) {
+        fb.style.display = 'flex';
+        fb.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 3. DISCOUNT HELPER & VISUAL RENDERER (NO PRODUCT NAME, ID ONLY)
+    // =========================================================================
+    function getDiscountInfo(item) {
+      const orig = Number(item.originalPrice) || 0;
+      const sale = Number(item.salePrice) || orig;
+      const hasDiscount = orig > sale && sale > 0;
+      const saveAmount = hasDiscount ? (orig - sale) : 0;
+      const zhe = hasDiscount ? (Math.round((sale / orig) * 100) / 10).toFixed(1).replace(/\.0$/, '') : '';
+      return { orig, sale, hasDiscount, saveAmount, zhe };
+    }
+
+    function normalizeDriveImage(url) {
+      if (!url) return '';
+      const fileId = extractDriveId(url);
+      if (fileId) {
+        if (imageBase64Cache.has(fileId)) return imageBase64Cache.get(fileId);
+        if (window.location.protocol === 'file:') enqueueDriveImageProxy(fileId);
+        return `https://drive.google.com/thumbnail?id=${fileId}&sz=w600`;
+      }
+      return String(url).trim();
+    }
+
+    function renderCrystalVisual(item, isLarge = false) {
+      const fileId = extractDriveId(item.imageUrl);
+      const cleanImg = normalizeDriveImage(item.imageUrl);
+      const isBracelet = item.category === '水晶鏈';
+      const bgGrad = isBracelet
+        ? 'from-slate-700 via-slate-800 to-slate-950'
+        : 'from-sky-700 via-slate-800 to-slate-950';
+      const sizeClasses = isLarge ? 'w-56 aspect-[4/3]' : 'w-full aspect-[4/3]';
+
+      if (cleanImg) {
+        return `
+          <div class="relative ${sizeClasses} rounded-2xl bg-white border border-slate-200/80 p-1.5 shadow-sm flex items-center justify-center overflow-hidden">
+            <img src="${cleanImg}" ${fileId ? `data-gdrive-id="${fileId}"` : ''} alt="${item.id}" class="w-full h-full object-cover rounded-xl" onerror="handleSmartImgError(this)" />
+            <div style="display:none;" class="fallback-graphic w-full h-full rounded-xl bg-gradient-to-br ${bgGrad} flex-col items-center justify-center text-white p-3 text-center">
+              <div class="text-3xl">${isBracelet ? '📿' : '💎'}</div>
+              <div class="text-sm font-mono font-black mt-2 tracking-wider">${item.id}</div>
+              <div class="text-[10px] opacity-80 mt-0.5">${item.category}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="relative ${sizeClasses} rounded-2xl bg-gradient-to-br ${bgGrad} p-4 flex flex-col justify-between text-white overflow-hidden shadow-inner select-none">
+          <div class="flex items-center justify-between text-[9px] font-extrabold tracking-widest uppercase opacity-80">
+            <span>AURELIA CRYSTAL</span>
+            <span>${item.category}</span>
+          </div>
+          <div class="my-auto text-center">
+            <div class="w-14 h-14 mx-auto rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-2xl shadow-lg">
+              ${isBracelet ? '📿' : '💎'}
+            </div>
+            <div class="text-base font-mono font-black mt-2.5 tracking-wider text-sky-200">
+              ${item.id}
+            </div>
+          </div>
+          <div class="text-[10px] text-center font-medium opacity-75 truncate">
+            ${item.spec || '天然水晶實物圖'}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. FILTERING & CATALOG GRID RENDERING
+    // =========================================================================
+    function initFilters() {
+      const crystalCount = products.filter(p => p.category === '水晶').length;
+      const braceletCount = products.filter(p => p.category === '水晶鏈').length;
+      const tabs = [
+        { id: 'all', label: `全部藏品 (${products.length})` },
+        { id: '水晶', label: `💎 水晶 (${crystalCount})` },
+        { id: '水晶鏈', label: `📿 水晶鏈 (${braceletCount})` },
+        { id: 'promo', label: '🔥 限時優惠特價' }
+      ];
+
+      document.getElementById('benefitTabs').innerHTML = tabs.map(t => {
+        const active = currentCategoryTab === t.id;
+        return `
+          <button
+            onclick="selectCategoryTab('${t.id}')"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition ${
+              active
+                ? 'bg-aurelia-dark text-sky-200 border-aurelia-dark shadow-sm'
+                : 'bg-slate-100 text-slate-800 border-slate-200 hover:bg-slate-200/70'
+            }"
+          >
+            ${t.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategoryTab(tabId) {
+      currentCategoryTab = tabId;
+      initFilters();
+      applyFilters();
+    }
+
+    function handleSearch(val) {
+      searchQuery = (val || '').trim().toLowerCase();
+      const d = document.getElementById('desktopSearchInput');
+      const m = document.getElementById('mobileSearchInput');
+      if (d && d.value !== val) d.value = val;
+      if (m && m.value !== val) m.value = val;
+      applyFilters();
+    }
+
+    function resetFilters() {
+      currentCategoryTab = 'all';
+      searchQuery = '';
+      document.getElementById('desktopSearchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      document.getElementById('sortFilter').value = 'default';
+      document.getElementById('inStockOnlyToggle').checked = false;
+      initFilters();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const sortMode = document.getElementById('sortFilter').value;
+      const inStockOnly = document.getElementById('inStockOnlyToggle').checked;
+
+      let filtered = products.filter(p => {
+        if (currentCategoryTab === '水晶' && p.category !== '水晶') return false;
+        if (currentCategoryTab === '水晶鏈' && p.category !== '水晶鏈') return false;
+        if (currentCategoryTab === 'promo' && !getDiscountInfo(p).hasDiscount) return false;
+        if (inStockOnly && p.stock <= 0) return false;
+
+        if (searchQuery) {
+          const hay = `${p.id} ${p.category} ${p.spec} ${p.benefit}`.toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      if (sortMode === 'asc') {
+        filtered = [...filtered].sort((a, b) => getDiscountInfo(a).sale - getDiscountInfo(b).sale);
+      } else if (sortMode === 'desc') {
+        filtered = [...filtered].sort((a, b) => getDiscountInfo(b).sale - getDiscountInfo(a).sale);
+      } else if (sortMode === 'discount') {
+        filtered = [...filtered].sort((a, b) => getDiscountInfo(b).saveAmount - getDiscountInfo(a).saveAmount);
+      }
+
+      document.getElementById('resultCount').textContent = filtered.length;
+      renderGrid(filtered);
+    }
+
+    function renderGrid(list) {
+      const grid = document.getElementById('cardGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (!list || list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(p => {
+        const cartItem = cart.find(item => item.id === p.id);
+        const soldOut = p.stock <= 0;
+        const { orig, sale, hasDiscount, saveAmount, zhe } = getDiscountInfo(p);
+
+        return `
+          <div data-product-card="${p.id}" class="crystal-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between group">
+            <div>
+              <!-- Top Badges: Discount Tag + Stock -->
+              <div class="flex items-center justify-between gap-1.5 mb-3">
+                ${
+                  hasDiscount
+                    ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-rose-600 text-white tracking-wider shrink-0">優惠 ${zhe} 折</span>`
+                    : `<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-aurelia-dark text-sky-200 tracking-wider shrink-0">${p.category}</span>`
+                }
+                ${
+                  soldOut
+                    ? '<span class="text-[11px] font-extrabold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">已結緣</span>'
+                    : `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">現貨 ${p.stock} 件</span>`
+                }
+              </div>
+
+              <!-- Crystal Image -->
+              <div data-card-visual="${p.id}" onclick="openCardModal('${p.id}')" class="cursor-pointer mb-3.5 transition group-hover:scale-[1.02]">
+                ${renderCrystalVisual(p, false)}
+              </div>
+
+              <!-- Category Pill & Primary Product ID (No Product Name) -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+                  ${p.category}
+                </span>
+                ${p.benefit ? `<span class="text-[10px] font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded-md">${p.benefit}</span>` : ''}
+              </div>
+
+              <h3 onclick="openCardModal('${p.id}')" class="cursor-pointer text-lg sm:text-xl font-mono font-black text-slate-900 group-hover:text-aurelia-slateblue transition mt-1.5 tracking-tight">
+                ${p.id}
+              </h3>
+
+              ${p.spec ? `<div class="text-xs text-slate-500 font-medium mt-0.5 truncate">${p.spec}</div>` : ''}
+            </div>
+
+            <!-- Dual Pricing & Action -->
+            <div class="mt-4 pt-3 border-t border-slate-100 space-y-2.5">
+              <div>
+                ${
+                  hasDiscount
+                    ? `<div class="flex items-center justify-between text-[11px] mb-0.5">
+                         <span class="text-slate-400">原價 <span class="line-through font-semibold">$${orig.toLocaleString()}</span></span>
+                         <span class="text-rose-600 font-extrabold bg-rose-50 px-1.5 py-0.2 rounded">省 $${saveAmount.toLocaleString()}</span>
+                       </div>`
+                    : `<div class="text-[11px] text-slate-400 mb-0.5">結緣價</div>`
+                }
+                <div class="flex items-baseline justify-between">
+                  <div class="flex items-baseline gap-1">
+                    ${hasDiscount ? '<span class="text-[11px] font-extrabold text-rose-600">優惠價</span>' : ''}
+                    <span class="text-lg sm:text-xl font-black ${hasDiscount ? 'text-rose-600' : 'text-slate-900'}">$${sale.toLocaleString()}</span>
+                  </div>
+                  <span class="text-[10px] font-bold text-slate-400">HKD</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  onclick="openCardModal('${p.id}')"
+                  class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 active:scale-95 ${
+                    soldOut
+                      ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                      : cartItem
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-aurelia-dark hover:bg-aurelia-slateblue text-white shadow-md shadow-slate-950/10'
+                  }"
+                >
+                  <span>${soldOut ? '已結緣售罄' : cartItem ? `已在購物車 (${cartItem.qty})` : '檢視實物 / 選購'}</span>
+                </button>
+                ${
+                  !soldOut
+                    ? `<button
+                        type="button"
+                        onclick="quickAddToCart('${p.id}')"
+                        title="直接加入購物車"
+                        class="shrink-0 p-2.5 rounded-xl bg-sky-50 hover:bg-aurelia-slateblue text-aurelia-dark hover:text-white border border-sky-200 transition active:scale-90"
+                      >
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                      </button>`
+                    : ''
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. MODAL, LIGHTBOX ZOOM & CART LOGIC
+    // =========================================================================
+    function openCardModal(prodId) {
+      const prod = products.find(p => p.id === prodId);
+      if (!prod) return;
+      activeProduct = prod;
+
+      const { orig, sale, hasDiscount, saveAmount, zhe } = getDiscountInfo(prod);
+
+      document.getElementById('modalCategoryHeaderBadge').textContent = prod.category;
+      document.getElementById('modalCategoryText').textContent = prod.category;
+      document.getElementById('modalCardIdTitle').textContent = prod.id;
+
+      const benefitEl = document.getElementById('modalBenefitText');
+      if (prod.benefit) {
+        benefitEl.textContent = prod.benefit;
+        benefitEl.classList.remove('hidden');
+      } else {
+        benefitEl.classList.add('hidden');
+      }
+
+      const specEl = document.getElementById('modalSpecText');
+      if (prod.spec) {
+        specEl.textContent = `規格尺寸：${prod.spec}`;
+        specEl.classList.remove('hidden');
+      } else {
+        specEl.classList.add('hidden');
+      }
+
+      document.getElementById('modalVisualPreview').innerHTML = renderCrystalVisual(prod, true);
+
+      const discBadge = document.getElementById('modalDiscountBadge');
+      const origRow = document.getElementById('modalOrigPriceRow');
+      const saleLabel = document.getElementById('modalSaleLabel');
+      if (hasDiscount) {
+        discBadge.textContent = `限時 ${zhe} 折優惠`;
+        origRow.classList.remove('hidden');
+        saleLabel.classList.remove('hidden');
+        document.getElementById('modalOrigPrice').textContent = `$${orig.toLocaleString()}`;
+        document.getElementById('modalSavePill').textContent = `現省 $${saveAmount.toLocaleString()}`;
+      } else {
+        discBadge.textContent = '一物一編號';
+        origRow.classList.add('hidden');
+        saleLabel.classList.add('hidden');
+      }
+      document.getElementById('modalSalePrice').textContent = `$${sale.toLocaleString()}`;
+
+      const addBtn = document.getElementById('modalAddBtn');
+      const stockBadge = document.getElementById('modalStockBadge');
+
+      if (prod.stock <= 0) {
+        stockBadge.innerHTML = `<span class="inline-block text-xs font-extrabold text-slate-600 bg-slate-200 px-2.5 py-1 rounded-lg">此編號已結緣售出</span>`;
+        addBtn.disabled = true;
+        addBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        stockBadge.innerHTML = `<span class="inline-block text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">現貨供應（剩餘 ${prod.stock} 件）</span>`;
+        addBtn.disabled = false;
+        addBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      const modal = document.getElementById('cardModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCardModal() {
+      const modal = document.getElementById('cardModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeProduct = null;
+    }
+
+    // Lightbox Zoom & Pan
+    let lbScale = 1, lbTranslateX = 0, lbTranslateY = 0;
+    let lbIsDragging = false, lbDragStartX = 0, lbDragStartY = 0;
+    let lbInitialPinchDist = null, lbInitialPinchScale = 1;
+
+    function getHighResDriveImage(url) {
+      if (!url) return '';
+      const fileId = extractDriveId(url);
+      if (fileId) {
+        if (imageBase64Cache.has(fileId)) return imageBase64Cache.get(fileId);
+        enqueueDriveImageProxy(fileId);
+        return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1600`;
+      }
+      return String(url).trim();
+    }
+
+    function openImageLightbox() {
+      if (!activeProduct) return;
+      const lb = document.getElementById('imageLightbox');
+      const imgEl = document.getElementById('lightboxImg');
+      const fbEl = document.getElementById('lightboxFallbackVisual');
+      const { hasDiscount, zhe } = getDiscountInfo(activeProduct);
+
+      document.getElementById('lightboxDiscountBadge').textContent = hasDiscount ? `${zhe} 折優惠` : activeProduct.category;
+      document.getElementById('lightboxIdBadge').textContent = `${activeProduct.id} ${activeProduct.spec ? '· ' + activeProduct.spec : ''}`;
+
+      const fileId = extractDriveId(activeProduct.imageUrl);
+      const highResSrc = getHighResDriveImage(activeProduct.imageUrl);
+
+      if (highResSrc) {
+        fbEl.classList.add('hidden');
+        fbEl.innerHTML = '';
+        imgEl.classList.remove('hidden');
+        imgEl.style.display = 'block';
+        imgEl.removeAttribute('data-retry-stage');
+        if (fileId) imgEl.setAttribute('data-gdrive-id', fileId);
+        else imgEl.removeAttribute('data-gdrive-id');
+
+        imgEl.onerror = function() {
+          const st = Number(this.getAttribute('data-retry-stage') || '0');
+          if (fileId) {
+            if (imageBase64Cache.has(fileId)) { this.src = imageBase64Cache.get(fileId); return; }
+            if (st === 0) { this.setAttribute('data-retry-stage', '1'); this.src = `https://lh3.googleusercontent.com/d/${fileId}=w1600`; return; }
+            if (st === 1) { this.setAttribute('data-retry-stage', '2'); this.src = `https://drive.google.com/uc?export=view&id=${fileId}`; return; }
+          }
+          this.classList.add('hidden');
+          fbEl.innerHTML = renderCrystalVisual(activeProduct, true);
+          fbEl.classList.remove('hidden');
+        };
+        imgEl.src = highResSrc;
+      } else {
+        imgEl.classList.add('hidden');
+        fbEl.innerHTML = renderCrystalVisual(activeProduct, true);
+        fbEl.classList.remove('hidden');
+      }
+
+      resetLightboxZoom(true);
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeImageLightbox() {
+      const lb = document.getElementById('imageLightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    function applyLightboxTransform(smooth = false) {
+      const wrap = document.getElementById('lightboxTransformWrap');
+      const zoomBadge = document.getElementById('lightboxZoomLevel');
+      if (!wrap) return;
+      wrap.style.transition = smooth ? 'transform 0.18s ease-out' : 'none';
+      wrap.style.transform = `translate(${lbTranslateX}px, ${lbTranslateY}px) scale(${lbScale})`;
+      if (zoomBadge) zoomBadge.textContent = `${Math.round(lbScale * 100)}%`;
+    }
+
+    function adjustLightboxZoom(delta) {
+      lbScale = Math.min(4, Math.max(1, Number((lbScale + delta).toFixed(2))));
+      if (lbScale === 1) { lbTranslateX = 0; lbTranslateY = 0; }
+      applyLightboxTransform(true);
+    }
+
+    function resetLightboxZoom(instant = false) {
+      lbScale = 1; lbTranslateX = 0; lbTranslateY = 0;
+      applyLightboxTransform(!instant);
+    }
+
+    (function initLightboxGestures() {
+      window.addEventListener('DOMContentLoaded', () => {
+        const viewport = document.getElementById('lightboxViewport');
+        if (!viewport) return;
+
+        viewport.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          adjustLightboxZoom(e.deltaY < 0 ? 0.35 : -0.35);
+        }, { passive: false });
+
+        viewport.addEventListener('dblclick', () => {
+          if (lbScale > 1) resetLightboxZoom();
+          else { lbScale = 2.5; applyLightboxTransform(true); }
+        });
+
+        viewport.addEventListener('mousedown', (e) => {
+          if (lbScale <= 1) return;
+          lbIsDragging = true;
+          lbDragStartX = e.clientX - lbTranslateX;
+          lbDragStartY = e.clientY - lbTranslateY;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!lbIsDragging) return;
+          lbTranslateX = e.clientX - lbDragStartX;
+          lbTranslateY = e.clientY - lbDragStartY;
+          applyLightboxTransform(false);
+        });
+
+        window.addEventListener('mouseup', () => { lbIsDragging = false; });
+
+        viewport.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 2) {
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            lbInitialPinchDist = Math.hypot(dx, dy);
+            lbInitialPinchScale = lbScale;
+          } else if (e.touches.length === 1 && lbScale > 1) {
+            lbIsDragging = true;
+            lbDragStartX = e.touches[0].clientX - lbTranslateX;
+            lbDragStartY = e.touches[0].clientY - lbTranslateY;
+          }
+        }, { passive: true });
+
+        viewport.addEventListener('touchmove', (e) => {
+          if (e.touches.length === 2 && lbInitialPinchDist) {
+            e.preventDefault();
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            const dist = Math.hypot(dx, dy);
+            lbScale = Math.min(4, Math.max(1, Number((lbInitialPinchScale * (dist / lbInitialPinchDist)).toFixed(2))));
+            if (lbScale === 1) { lbTranslateX = 0; lbTranslateY = 0; }
+            applyLightboxTransform(false);
+          } else if (e.touches.length === 1 && lbIsDragging && lbScale > 1) {
+            e.preventDefault();
+            lbTranslateX = e.touches[0].clientX - lbDragStartX;
+            lbTranslateY = e.touches[0].clientY - lbDragStartY;
+            applyLightboxTransform(false);
+          }
+        }, { passive: false });
+
+        viewport.addEventListener('touchend', () => { lbIsDragging = false; lbInitialPinchDist = null; });
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            const lb = document.getElementById('imageLightbox');
+            if (lb && !lb.classList.contains('hidden')) closeImageLightbox();
+            else closeCardModal();
+          }
+        });
+      });
+    })();
+
+    // =========================================================================
+    // 6. FLY-TO-CART ANIMATION & CART MANAGEMENT
+    // =========================================================================
+    function flyProductToCart(prodId, fallbackRect = null) {
+      const cartBtn = document.getElementById('headerCartBtn');
+      if (!cartBtn) return;
+
+      // 優先鎖定目錄上對應商品卡片的圖片位置，若卡片不在畫面中則退回使用檢視視窗內的圖片座標
+      const cardVisualEl = document.querySelector(`[data-card-visual="${prodId}"]`);
+      let startRect = null;
+      if (cardVisualEl) {
+        const r = cardVisualEl.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight) {
+          startRect = r;
+        }
+      }
+      if (!startRect) startRect = fallbackRect;
+      if (!startRect) return;
+
+      const endRect = cartBtn.getBoundingClientRect();
+      const startX = startRect.left + startRect.width / 2;
+      const startY = startRect.top + startRect.height / 2;
+      const endX = endRect.left + endRect.width / 2;
+      const endY = endRect.top + endRect.height / 2;
+
+      const size = Math.min(92, Math.max(64, startRect.width * 0.45));
+      const flyer = document.createElement('div');
+      flyer.style.cssText = `
+        position: fixed;
+        left: ${startX - size / 2}px;
+        top: ${startY - size / 2}px;
+        width: ${size}px;
+        height: ${size}px;
+        z-index: 9999;
+        pointer-events: none;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 3px solid #38BDF8;
+        box-shadow: 0 18px 36px -6px rgba(14, 23, 38, 0.45), 0 0 0 4px rgba(56, 189, 248, 0.25);
+        background: #0E1726;
+        will-change: transform, opacity;
+      `;
+
+      const sourceImg = cardVisualEl ? cardVisualEl.querySelector('img') : null;
+      if (sourceImg && sourceImg.src && sourceImg.style.display !== 'none') {
+        const clonedImg = document.createElement('img');
+        clonedImg.src = sourceImg.src;
+        clonedImg.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+        flyer.appendChild(clonedImg);
+      } else {
+        const prod = products.find(p => p.id === prodId);
+        const icon = prod && prod.category === '水晶鏈' ? '📿' : '💎';
+        flyer.innerHTML = `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:24px;"><span>${icon}</span><span style="font-size:9px;margin-top:2px;color:#7DD3FC;">${prodId}</span></div>`;
+      }
+
+      document.body.appendChild(flyer);
+
+      // 計算拋物線弧度控制點，模擬貨品向上拋進購物車的流暢軌跡
+      const dx = endX - startX;
+      const dy = endY - startY;
+      const arcLift = Math.max(90, Math.abs(dx) * 0.22);
+      const midX = dx * 0.45;
+      const midY = Math.min(dy * 0.45, -arcLift);
+
+      const anim = flyer.animate([
+        { transform: 'translate3d(0px, 0px, 0) scale(1) rotate(0deg)', opacity: 1, offset: 0 },
+        { transform: `translate3d(${midX}px, ${midY}px, 0) scale(0.78) rotate(-10deg)`, opacity: 0.95, offset: 0.48 },
+        { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.22) rotate(12deg)`, opacity: 0.25, offset: 1 }
+      ], {
+        duration: 680,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'forwards'
+      });
+
+      anim.onfinish = () => {
+        flyer.remove();
+        cartBtn.classList.remove('animate-cart-bounce');
+        void cartBtn.offsetWidth;
+        cartBtn.classList.add('animate-cart-bounce');
+        setTimeout(() => cartBtn.classList.remove('animate-cart-bounce'), 480);
+      };
+    }
+
+    function addProductToCartLogic(prod, fallbackRect = null) {
+      if (!prod || prod.stock <= 0) return false;
+      const existing = cart.find(i => i.id === prod.id);
+      if (existing) {
+        if (existing.qty >= prod.stock) {
+          showToast(`編號 ${prod.id} 目前庫存僅餘 ${prod.stock} 件！`, true);
+          return false;
+        }
+        existing.qty += 1;
+      } else {
+        const { orig, sale } = getDiscountInfo(prod);
+        cart.push({
+          id: prod.id,
+          category: prod.category,
+          spec: prod.spec,
+          originalPrice: orig,
+          salePrice: sale,
+          maxStock: prod.stock,
+          qty: 1
+        });
+      }
+
+      flyProductToCart(prod.id, fallbackRect);
+      setTimeout(() => {
+        updateCartUI();
+        applyFilters();
+      }, 320);
+      showToast(`已將編號「${prod.id}」加入購物車`);
+      return true;
+    }
+
+    function quickAddToCart(prodId) {
+      const prod = products.find(p => p.id === prodId);
+      if (!prod) return;
+      addProductToCartLogic(prod);
+    }
+
+    function confirmAddCardToCart() {
+      if (!activeProduct || activeProduct.stock <= 0) return;
+      const targetProd = activeProduct;
+      const modalPreviewEl = document.getElementById('modalVisualPreview');
+      const fallbackRect = modalPreviewEl ? modalPreviewEl.getBoundingClientRect() : null;
+
+      closeCardModal();
+      const added = addProductToCartLogic(targetProd, fallbackRect);
+      if (!added) {
+        toggleCartDrawer(true);
+      }
+    }
+
+    function changeCartQty(idx, delta) {
+      const item = cart[idx];
+      if (!item) return;
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (nextQty > item.maxStock) {
+        showToast(`編號 ${item.id} 最多可選購 ${item.maxStock} 件`, true);
+        return;
+      } else {
+        item.qty = nextQty;
+      }
+      updateCartUI();
+      applyFilters();
+    }
+
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById('cartDrawerOverlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        updateCartUI();
+      } else {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartBadge').textContent = String(totalCount);
+
+      const listEl = document.getElementById('cartItemsList');
+      const formSec = document.getElementById('checkoutFormSection');
+      const footerEl = document.getElementById('cartDrawerFooter');
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+            <p class="text-sm font-bold text-slate-600">購物車目前是空的</p>
+            <p class="text-xs text-slate-400 mt-1">請從目錄挑選喜歡的水晶編號</p>
+          </div>
+        `;
+        formSec.classList.add('hidden');
+        footerEl.classList.add('hidden');
+        return;
+      }
+
+      formSec.classList.remove('hidden');
+      footerEl.classList.remove('hidden');
+
+      let origTotal = 0;
+      let saleTotal = 0;
+
+      listEl.innerHTML = cart.map((item, idx) => {
+        origTotal += item.originalPrice * item.qty;
+        saleTotal += item.salePrice * item.qty;
+        const hasDisc = item.originalPrice > item.salePrice;
+
+        return `
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-aurelia-dark text-sky-200">${item.category}</span>
+              </div>
+              <h4 class="text-base font-mono font-black text-slate-900 mt-1">${item.id}</h4>
+              ${item.spec ? `<p class="text-xs text-slate-500 mt-0.5">${item.spec}</p>` : ''}
+              <div class="flex items-baseline gap-2 mt-2">
+                ${hasDisc ? `<span class="text-xs line-through text-slate-400">$${(item.originalPrice * item.qty).toLocaleString()}</span>` : ''}
+                <span class="text-base font-black ${hasDisc ? 'text-rose-600' : 'text-slate-900'}">$${(item.salePrice * item.qty).toLocaleString()}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-end gap-2 shrink-0">
+              <button onclick="changeCartQty(${idx}, -${item.qty})" class="text-slate-400 hover:text-rose-600 p-1 transition" title="移除">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+              </button>
+              <div class="inline-flex items-center border border-slate-200 rounded-lg bg-white overflow-hidden">
+                <button onclick="changeCartQty(${idx}, -1)" class="px-2 py-0.5 text-xs font-black text-slate-600 hover:bg-slate-100">-</button>
+                <span class="px-2 py-0.5 text-xs font-extrabold text-slate-900">${item.qty}</span>
+                <button onclick="changeCartQty(${idx}, 1)" class="px-2 py-0.5 text-xs font-black text-slate-600 hover:bg-slate-100">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const saved = Math.max(0, origTotal - saleTotal);
+      document.getElementById('cartOriginalTotal').textContent = `$${origTotal.toLocaleString()}`;
+      document.getElementById('cartSavedAmount').textContent = `-$${saved.toLocaleString()}`;
+      document.getElementById('cartTotalAmount').textContent = `$${saleTotal.toLocaleString()}`;
+      document.getElementById('cartSavingsRow').style.display = saved > 0 ? 'flex' : 'none';
+    }
+
+    function selectPayment(method) {
+      selectedPayment = method;
+      document.querySelectorAll('.pay-opt').forEach(btn => {
+        if (btn.getAttribute('data-pay') === method) {
+          btn.className = 'pay-opt flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl border-2 border-aurelia-slateblue bg-sky-50 text-slate-900 font-extrabold text-xs';
+        } else {
+          btn.className = 'pay-opt flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-extrabold text-xs';
+        }
+      });
+    }
+
+    async function submitOrder() {
+      if (cart.length === 0) return;
+
+      const customerName = document.getElementById('custName').value.trim();
+      const customerPhone = document.getElementById('custPhone').value.trim();
+      const customerNote = document.getElementById('custNote').value.trim();
+
+      if (!customerName || !customerPhone) {
+        showToast('請填寫聯絡人姓名及聯絡電話！', true);
+        return;
+      }
+
+      const btn = document.getElementById('submitOrderBtn');
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '正在處理訂單並預留編號...';
+
+      const orderId = `AC-${new Date().toISOString().slice(2, 10).replace(/-/g, '')}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const origTotal = cart.reduce((sum, i) => sum + i.originalPrice * i.qty, 0);
+      const saleTotal = cart.reduce((sum, i) => sum + i.salePrice * i.qty, 0);
+      const savedAmount = Math.max(0, origTotal - saleTotal);
+
+      if (CRYSTAL_CLOUD_ENDPOINT) {
+        try {
+          const res = await fetch(CRYSTAL_CLOUD_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              orderId,
+              customerName,
+              customerPhone,
+              paymentMethod: selectedPayment,
+              customerNote,
+              items: cart,
+              originalTotal: origTotal,
+              saleTotal: saleTotal
+            })
+          });
+          const data = await res.json();
+          if (data.status !== 'ok') throw new Error(data.message || '下單失敗');
+        } catch (err) {
+          showToast(`下單失敗：${err.message}`, true);
+          btn.disabled = false;
+          btn.textContent = origText;
+          return;
+        }
+      }
+
+      cart.forEach(item => {
+        const target = products.find(p => p.id === item.id);
+        if (target) target.stock = Math.max(0, target.stock - item.qty);
+      });
+
+      const receipt = [
+        `====================================`,
+        `Aurelia Crystal 璞雅水晶 訂單確認單`,
+        `門市：九龍佐敦彌敦道240-252號立信大廈地下17號鋪`,
+        `WhatsApp：90906681`,
+        `訂單編號：${orderId}`,
+        `訂購時間：${new Date().toLocaleString('zh-HK', { hour12: false })}`,
+        `聯絡人：${customerName} (${customerPhone})`,
+        `付款方式：${selectedPayment}`,
+        customerNote ? `取貨 / 手圍備註：${customerNote}` : null,
+        `------------------------------------`,
+        ...cart.map((i, idx) => {
+          const pStr = i.originalPrice > i.salePrice
+            ? `原價$${(i.originalPrice * i.qty).toLocaleString()} -> 優惠價$${(i.salePrice * i.qty).toLocaleString()}`
+            : `$${(i.salePrice * i.qty).toLocaleString()}`;
+          return `${idx + 1}. 編號 ${i.id} (${i.category}) x${i.qty} — ${pStr}`;
+        }),
+        `------------------------------------`,
+        savedAmount > 0 ? `原價總計：HKD $${origTotal.toLocaleString()}` : null,
+        savedAmount > 0 ? `優惠共節省：HKD $${savedAmount.toLocaleString()}` : null,
+        `優惠實付總額：HKD $${saleTotal.toLocaleString()}`,
+        `====================================`
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('orderReceiptText').textContent = receipt;
+      document.getElementById('whatsappReceiptLink').href = `https://wa.me/85290906681?text=${encodeURIComponent(receipt)}`;
+      document.getElementById('orderReceiptCard').classList.remove('hidden');
+
+      cart = [];
+      updateCartUI();
+      applyFilters();
+      btn.disabled = false;
+      btn.textContent = origText;
+      showToast(`訂單 ${orderId} 已確認！`);
+    }
+
+    function copyOrderReceipt() {
+      const text = document.getElementById('orderReceiptText').textContent;
+      if (!text) return;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製訂單明細！');
+      } catch (e) {
+        showToast('複製失敗，請手動選取複製', true);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg, isErr = false) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-bold text-white flex items-center gap-2 animate-fade-up ${
+        isErr ? 'bg-rose-600' : 'bg-aurelia-dark border border-slate-700'
+      }`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full ${isErr ? 'bg-white' : 'bg-sky-300'}"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    // =========================================================================
+    // 7. BACKGROUND SYNC WITH GOOGLE APPS SCRIPT (FOLDERS + OTHER IMAGE)
+    // =========================================================================
+    async function syncCatalogSilently(showManualToast = false) {
+      if (!CRYSTAL_CLOUD_ENDPOINT) {
+        if (showManualToast) showToast('請先在 crystal-shop_3.html 填入 CRYSTAL_CLOUD_ENDPOINT 網址！', true);
+        return;
+      }
+      const syncIcon = document.getElementById('syncBtnIcon');
+      if (syncIcon) syncIcon.classList.add('animate-spin');
+      try {
+        const syncParam = showManualToast ? '&sync=1' : '';
+        const res = await fetch(`${CRYSTAL_CLOUD_ENDPOINT}?t=${Date.now()}${syncParam}`);
+        const json = await res.json();
+        if (json && json.status === 'ok' && Array.isArray(json.products)) {
+          products = json.products.map((p, i) => {
+            const orig = Number(p.originalPrice || p['原價 (HKD)']) || 0;
+            const rawSale = Number(p.salePrice || p['優惠價 (HKD)']) || 0;
+            return {
+              id: p.id || `CRYS-${String(i + 1).padStart(3, '0')}`,
+              category: p.category || p['商品大類 (水晶/水晶鏈)'] || '水晶',
+              spec: p.spec || p['規格 / 珠徑尺寸'] || '',
+              benefit: p.benefit || p['功效標籤'] || '',
+              originalPrice: orig > 0 ? orig : rawSale,
+              salePrice: rawSale > 0 ? rawSale : orig,
+              imageUrl: p.imageUrl || '',
+              stock: Number(p.stock) || 0
+            };
+          });
+
+          document.getElementById('syncStatusBadge').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span><span class="truncate">@aureliacrystal_hk · 共 ${products.length} 件藏品</span>`;
+
+          // Apply Logo & all 5 payment icons (visa, master, payme, fps, alipay) from 'other image' folder
+          if (json.imageLinks && typeof json.imageLinks === 'object') {
+            const logoUrl = json.imageLinks['logo'];
+            if (logoUrl) {
+              const newLogoId = extractDriveId(logoUrl);
+              const logoEl = document.getElementById('brandLogoImg');
+              if (newLogoId && logoEl) {
+                logoEl.setAttribute('data-gdrive-id', newLogoId);
+                logoEl.src = `https://drive.google.com/thumbnail?id=${newLogoId}&sz=w400`;
+                logoEl.classList.remove('hidden');
+                const fb = logoEl.parentElement.querySelector('.fallback-graphic');
+                if (fb) fb.style.display = 'none';
+                enqueueDriveImageProxy(newLogoId);
+              }
+            }
+
+            // Update both Hero Payment Badges and Checkout Payment Buttons
+            ['visa', 'master', 'payme', 'fps', 'alipay'].forEach(key => {
+              const matchedUrl = json.imageLinks[key];
+              if (!matchedUrl) return;
+              const newId = extractDriveId(matchedUrl);
+              if (!newId) return;
+
+              // Hero payment box
+              document.querySelectorAll(`[data-hero-pay="${key}"] img`).forEach(imgEl => {
+                imgEl.setAttribute('data-gdrive-id', newId);
+                imgEl.src = `https://drive.google.com/thumbnail?id=${newId}&sz=w200`;
+                imgEl.classList.remove('hidden');
+                imgEl.style.display = 'block';
+                const fb = imgEl.parentElement.querySelector('.fallback-graphic');
+                if (fb) fb.style.display = 'none';
+              });
+
+              // Cart checkout payment button
+              document.querySelectorAll(`[data-icon-key="${key}"] img`).forEach(imgEl => {
+                imgEl.setAttribute('data-gdrive-id', newId);
+                imgEl.src = `https://drive.google.com/thumbnail?id=${newId}&sz=w200`;
+                imgEl.classList.remove('hidden');
+                imgEl.style.display = 'block';
+              });
+
+              enqueueDriveImageProxy(newId);
+            });
+          }
+
+          initFilters();
+          applyFilters();
+          if (showManualToast) showToast(`已同步最新藏品目錄（共 ${products.length} 件）！`);
+        }
+      } catch (err) {
+        console.warn('Background catalog fetch skipped:', err);
+        if (showManualToast) showToast('同步失敗，請檢查網路或 Apps Script 部署權限', true);
+      } finally {
+        if (syncIcon) syncIcon.classList.remove('animate-spin');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initFilters();
+      applyFilters();
+      if (CRYSTAL_CLOUD_ENDPOINT) {
+        syncCatalogSilently(false);
+      }
+    });
+  </script>
+</body>
+</html>
