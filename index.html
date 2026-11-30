@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aurelia Crystal 璞雅水晶 — 高品質天然水晶專門店</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://drive.google.com">
+  <link rel="preconnect" href="https://lh3.googleusercontent.com">
+  <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -87,7 +90,6 @@
   <!-- Sticky Navigation Header -->
   <header class="sticky top-0 z-40 bg-aurelia-dark/95 backdrop-blur-md border-b border-slate-800 text-white shadow-xl shadow-slate-950/20">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
-      <!-- Brand Identity -->
       <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
         <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-aurelia-slateblue p-0.5 shadow-lg shadow-sky-900/30 shrink-0 overflow-hidden flex items-center justify-center">
           <img
@@ -114,7 +116,7 @@
         </div>
       </a>
 
-      <!-- Desktop Search Bar (Search by ID or Spec) -->
+      <!-- Desktop Search Bar -->
       <div class="hidden md:flex flex-1 max-w-md mx-3">
         <div class="relative w-full">
           <input
@@ -194,7 +196,7 @@
           </div>
         </div>
 
-        <!-- Accepted Payment Methods Showcase (Icons synced from 'other image' folder) -->
+        <!-- Accepted Payment Methods Showcase -->
         <div class="lg:col-span-5 bg-slate-900/80 backdrop-blur-md border border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-xl">
           <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
             <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">支援多種付款方式</span>
@@ -234,10 +236,8 @@
   <!-- Sticky Category & Filter Bar -->
   <section class="sticky top-16 sm:top-20 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 space-y-2.5">
-      <!-- Primary Category Tabs: 全部 / 水晶 (CRYS) / 水晶鏈 (BRAC) / 限時優惠 -->
       <div id="benefitTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
 
-      <!-- Search & Sort Controls -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="relative w-full md:hidden">
           <input
@@ -323,7 +323,7 @@
     </div>
   </footer>
 
-  <!-- Product Detail Modal (Identified by Product ID) -->
+  <!-- Product Detail Modal -->
   <div id="cardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto animate-fade-up">
       <div class="bg-aurelia-dark text-white px-6 py-4 flex items-center justify-between">
@@ -351,11 +351,9 @@
               <span id="modalCategoryText" class="inline-block text-[11px] font-extrabold tracking-wider px-2.5 py-0.5 rounded-lg bg-aurelia-dark text-sky-200">水晶</span>
               <span id="modalBenefitText" class="hidden inline-block text-[11px] font-bold px-2 py-0.5 rounded-lg bg-sky-100 text-sky-900"></span>
             </div>
-            <!-- Product ID as Primary Title -->
             <h3 id="modalCardIdTitle" class="text-2xl sm:text-3xl font-mono font-black text-slate-900 tracking-tight">CRYS-001</h3>
             <p id="modalSpecText" class="text-xs font-semibold text-slate-600 hidden"></p>
 
-            <!-- Original Price & Sale Price -->
             <div class="pt-1.5 pb-0.5">
               <div id="modalOrigPriceRow" class="flex items-center justify-center sm:justify-start gap-2 text-xs text-slate-400">
                 <span>原價：</span>
@@ -365,7 +363,7 @@
               <div class="flex items-baseline justify-center sm:justify-start gap-1.5 mt-0.5">
                 <span id="modalSaleLabel" class="text-xs font-bold text-rose-600">優惠價</span>
                 <span id="modalSalePrice" class="text-2xl sm:text-3xl font-black text-rose-600">$0</span>
-                <span class="text-xs font-bold text-slate-400">HKD</span>
+                <span id="modalCurrencyTag" class="text-xs font-bold text-slate-400">HKD</span>
               </div>
             </div>
 
@@ -442,11 +440,10 @@
       </div>
 
       <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
-        <!-- Order Confirmation Receipt -->
         <div id="orderReceiptCard" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-5 space-y-3 shadow-sm animate-fade-up">
           <div class="flex items-center gap-2 text-emerald-800 font-black text-base">
             <svg class="w-6 h-6 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            <span>訂單已確認！已為您預留編號</span>
+            <span>訂單已送出！請透過 WhatsApp 聯絡付款以正式預留</span>
           </div>
           <pre id="orderReceiptText" class="text-xs text-slate-800 bg-white p-3.5 rounded-xl border border-emerald-200 whitespace-pre-wrap font-mono leading-relaxed"></pre>
           <div class="flex flex-wrap items-center justify-end gap-2">
@@ -461,7 +458,6 @@
 
         <div id="cartItemsList" class="space-y-3"></div>
 
-        <!-- Customer Checkout Form with all 5 Payment Methods (Visa / Master / PayMe / FPS / Alipay) -->
         <div id="checkoutFormSection" class="hidden pt-4 border-t border-slate-200 space-y-4">
           <h4 class="text-sm font-black text-slate-900">顧客聯絡及取貨資料</h4>
           <div class="space-y-3">
@@ -532,25 +528,26 @@
 
   <script>
     // =========================================================================
-    // 1. CLOUD ENDPOINT & SAMPLE ITEMS (BY PRODUCT ID ONLY: CRYS-xxx & BRAC-xxx)
+    // 1. CLOUD ENDPOINT & PLACEHOLDER ITEMS (NO PRICES SHOWN BEFORE SYNC)
     // =========================================================================
     const CRYSTAL_CLOUD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxRVRxgXf63XRh0ge3MFmXjle7fT9dzsW7KqNuxy1u3xM741ANiK99cu_TLVRgZZaXcqQ/exec';
 
     const INITIAL_CRYSTALS = [
-      { id: 'CRYS-001', category: '水晶', spec: '高 22cm · 附實木座', benefit: '鎮宅聚財', originalPrice: 4600, salePrice: 3680, imageUrl: '', stock: 1 },
-      { id: 'CRYS-002', category: '水晶', spec: '高 14cm · 天然晶柱', benefit: '和諧磁場', originalPrice: 1680, salePrice: 1280, imageUrl: '', stock: 2 },
-      { id: 'CRYS-003', category: '水晶', spec: '寬 16cm · 晶牙透亮', benefit: '淨化消磁', originalPrice: 1380, salePrice: 980, imageUrl: '', stock: 3 },
-      { id: 'CRYS-004', category: '水晶', spec: '直徑 8.5cm · 晶球', benefit: '圓滿聚氣', originalPrice: 2280, salePrice: 1880, imageUrl: '', stock: 1 },
-      { id: 'BRAC-001', category: '水晶鏈', spec: '10.5mm · 孤品收藏級', benefit: '全能旺運', originalPrice: 3880, salePrice: 2980, imageUrl: '', stock: 1 },
-      { id: 'BRAC-002', category: '水晶鏈', spec: '9.5mm · 潤澤星光', benefit: '招桃花人緣', originalPrice: 1280, salePrice: 880, imageUrl: '', stock: 3 },
-      { id: 'BRAC-003', category: '水晶鏈', spec: '12mm · 順髮貓眼', benefit: '正財偏財', originalPrice: 5200, salePrice: 4280, imageUrl: '', stock: 1 },
-      { id: 'BRAC-004', category: '水晶鏈', spec: '10mm · 晶體清透', benefit: '事業貴人', originalPrice: 2680, salePrice: 2180, imageUrl: '', stock: 2 }
+      { id: 'CRYS-001', category: '水晶', spec: '天然水晶珍藏', benefit: '', originalPrice: null, salePrice: null, imageUrl: '', stock: null, isPlaceholder: true },
+      { id: 'CRYS-002', category: '水晶', spec: '天然水晶珍藏', benefit: '', originalPrice: null, salePrice: null, imageUrl: '', stock: null, isPlaceholder: true },
+      { id: 'CRYS-003', category: '水晶', spec: '天然水晶珍藏', benefit: '', originalPrice: null, salePrice: null, imageUrl: '', stock: null, isPlaceholder: true },
+      { id: 'CRYS-004', category: '水晶', spec: '天然水晶珍藏', benefit: '', originalPrice: null, salePrice: null, imageUrl: '', stock: null, isPlaceholder: true },
+      { id: 'BRAC-001', category: '水晶鏈', spec: '天然水晶手鏈', benefit: '', originalPrice: null, salePrice: null, imageUrl: '', stock: null, isPlaceholder: true },
+      { id: 'BRAC-002', category: '水晶鏈', spec: '天然水晶手鏈', benefit: '', originalPrice: null, salePrice: null, imageUrl: '', stock: null, isPlaceholder: true },
+      { id: 'BRAC-003', category: '水晶鏈', spec: '天然水晶手鏈', benefit: '', originalPrice: null, salePrice: null, imageUrl: '', stock: null, isPlaceholder: true },
+      { id: 'BRAC-004', category: '水晶鏈', spec: '天然水晶手鏈', benefit: '', originalPrice: null, salePrice: null, imageUrl: '', stock: null, isPlaceholder: true }
     ];
 
     // =========================================================================
     // 2. APPLICATION STATE & SMART DRIVE IMAGE PROXY
     // =========================================================================
     let products = JSON.parse(JSON.stringify(INITIAL_CRYSTALS));
+    let isCatalogSynced = false;
     let currentCategoryTab = 'all';
     let searchQuery = '';
     let activeProduct = null;
@@ -642,7 +639,7 @@
     }
 
     // =========================================================================
-    // 3. DISCOUNT HELPER & VISUAL RENDERER (NO PRODUCT NAME, ID ONLY)
+    // 3. DISCOUNT HELPER & PROGRESSIVE VISUAL RENDERER (FAST THUMB -> HD)
     // =========================================================================
     function getDiscountInfo(item) {
       const orig = Number(item.originalPrice) || 0;
@@ -653,33 +650,61 @@
       return { orig, sale, hasDiscount, saveAmount, zhe };
     }
 
-    function normalizeDriveImage(url) {
+    // 首頁列表用：細尺寸快速縮圖 (sz=w320，極輕量秒開)
+    function getFastThumbImage(url) {
       if (!url) return '';
       const fileId = extractDriveId(url);
       if (fileId) {
         if (imageBase64Cache.has(fileId)) return imageBase64Cache.get(fileId);
         if (window.location.protocol === 'file:') enqueueDriveImageProxy(fileId);
-        return `https://drive.google.com/thumbnail?id=${fileId}&sz=w600`;
+        return `https://drive.google.com/thumbnail?id=${fileId}&sz=w320`;
       }
       return String(url).trim();
     }
 
-    function renderCrystalVisual(item, isLarge = false) {
+    // 點擊打開用：高清大圖 (sz=w1600)
+    function getHighResDriveImage(url) {
+      if (!url) return '';
+      const fileId = extractDriveId(url);
+      if (fileId) {
+        if (imageBase64Cache.has(fileId)) return imageBase64Cache.get(fileId);
+        enqueueDriveImageProxy(fileId);
+        return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1600`;
+      }
+      return String(url).trim();
+    }
+
+    function renderCrystalVisual(item, isLarge = false, index = 0) {
       const fileId = extractDriveId(item.imageUrl);
-      const cleanImg = normalizeDriveImage(item.imageUrl);
+      const fastThumb = getFastThumbImage(item.imageUrl);
       const isBracelet = item.category === '水晶鏈';
       const bgGrad = isBracelet
         ? 'from-slate-700 via-slate-800 to-slate-950'
         : 'from-sky-700 via-slate-800 to-slate-950';
       const sizeClasses = isLarge ? 'w-56 aspect-[4/3]' : 'w-full aspect-[4/3]';
+      const loadAttr = isLarge || index < 8 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+      const displayCode = (!isCatalogSynced || item.isPlaceholder) ? item.category : item.id;
 
-      if (cleanImg) {
+      if (fastThumb) {
+        // 如果係大視窗(isLarge=true)，先用細圖瞬間顯示，同時背景靜默下載 w1600 高清大圖無縫替換
+        const hdUpgradeAttr = isLarge && fileId
+          ? `data-hd-src="https://drive.google.com/thumbnail?id=${fileId}&sz=w1600"`
+          : '';
+
         return `
           <div class="relative ${sizeClasses} rounded-2xl bg-white border border-slate-200/80 p-1.5 shadow-sm flex items-center justify-center overflow-hidden">
-            <img src="${cleanImg}" ${fileId ? `data-gdrive-id="${fileId}"` : ''} alt="${item.id}" class="w-full h-full object-cover rounded-xl" onerror="handleSmartImgError(this)" />
+            <img
+              src="${fastThumb}"
+              ${fileId ? `data-gdrive-id="${fileId}"` : ''}
+              ${hdUpgradeAttr}
+              ${loadAttr}
+              alt="${displayCode}"
+              class="w-full h-full object-cover rounded-xl transition-opacity duration-200"
+              onerror="handleSmartImgError(this)"
+            />
             <div style="display:none;" class="fallback-graphic w-full h-full rounded-xl bg-gradient-to-br ${bgGrad} flex-col items-center justify-center text-white p-3 text-center">
               <div class="text-3xl">${isBracelet ? '📿' : '💎'}</div>
-              <div class="text-sm font-mono font-black mt-2 tracking-wider">${item.id}</div>
+              <div class="text-sm font-mono font-black mt-2 tracking-wider">${displayCode}</div>
               <div class="text-[10px] opacity-80 mt-0.5">${item.category}</div>
             </div>
           </div>
@@ -697,7 +722,7 @@
               ${isBracelet ? '📿' : '💎'}
             </div>
             <div class="text-base font-mono font-black mt-2.5 tracking-wider text-sky-200">
-              ${item.id}
+              ${displayCode}
             </div>
           </div>
           <div class="text-[10px] text-center font-medium opacity-75 truncate">
@@ -705,6 +730,22 @@
           </div>
         </div>
       `;
+    }
+
+    // 背景無縫升級為高清大圖
+    function upgradeModalImageToHD() {
+      const previewImg = document.querySelector('#modalVisualPreview img[data-hd-src]');
+      if (!previewImg) return;
+      const hdUrl = previewImg.getAttribute('data-hd-src');
+      if (!hdUrl || previewImg.src === hdUrl) return;
+
+      const preloader = new Image();
+      preloader.onload = () => {
+        if (document.body.contains(previewImg)) {
+          previewImg.src = hdUrl;
+        }
+      };
+      preloader.src = hdUrl;
     }
 
     // =========================================================================
@@ -771,7 +812,7 @@
         if (currentCategoryTab === '水晶' && p.category !== '水晶') return false;
         if (currentCategoryTab === '水晶鏈' && p.category !== '水晶鏈') return false;
         if (currentCategoryTab === 'promo' && !getDiscountInfo(p).hasDiscount) return false;
-        if (inStockOnly && p.stock <= 0) return false;
+        if (inStockOnly && isCatalogSynced && (p.stock === null || p.stock <= 0)) return false;
 
         if (searchQuery) {
           const hay = `${p.id} ${p.category} ${p.spec} ${p.benefit}`.toLowerCase();
@@ -780,12 +821,14 @@
         return true;
       });
 
-      if (sortMode === 'asc') {
-        filtered = [...filtered].sort((a, b) => getDiscountInfo(a).sale - getDiscountInfo(b).sale);
-      } else if (sortMode === 'desc') {
-        filtered = [...filtered].sort((a, b) => getDiscountInfo(b).sale - getDiscountInfo(a).sale);
-      } else if (sortMode === 'discount') {
-        filtered = [...filtered].sort((a, b) => getDiscountInfo(b).saveAmount - getDiscountInfo(a).saveAmount);
+      if (isCatalogSynced) {
+        if (sortMode === 'asc') {
+          filtered = [...filtered].sort((a, b) => getDiscountInfo(a).sale - getDiscountInfo(b).sale);
+        } else if (sortMode === 'desc') {
+          filtered = [...filtered].sort((a, b) => getDiscountInfo(b).sale - getDiscountInfo(a).sale);
+        } else if (sortMode === 'discount') {
+          filtered = [...filtered].sort((a, b) => getDiscountInfo(b).saveAmount - getDiscountInfo(a).saveAmount);
+        }
       }
 
       document.getElementById('resultCount').textContent = filtered.length;
@@ -803,96 +846,112 @@
       }
 
       empty.classList.add('hidden');
-      grid.innerHTML = list.map(p => {
+      grid.innerHTML = list.map((p, idx) => {
+        const isLoadingItem = !isCatalogSynced || p.isPlaceholder;
         const cartItem = cart.find(item => item.id === p.id);
-        const soldOut = p.stock <= 0;
+        const soldOut = !isLoadingItem && p.stock <= 0;
         const { orig, sale, hasDiscount, saveAmount, zhe } = getDiscountInfo(p);
 
         return `
           <div data-product-card="${p.id}" class="crystal-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between group">
             <div>
-              <!-- Top Badges: Discount Tag + Stock -->
+              <!-- 頂部標籤：未同步時只顯示大類，同步後先顯示折扣與庫存 -->
               <div class="flex items-center justify-between gap-1.5 mb-3">
                 ${
-                  hasDiscount
-                    ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-rose-600 text-white tracking-wider shrink-0">優惠 ${zhe} 折</span>`
-                    : `<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-aurelia-dark text-sky-200 tracking-wider shrink-0">${p.category}</span>`
-                }
-                ${
-                  soldOut
-                    ? '<span class="text-[11px] font-extrabold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">已結緣</span>'
-                    : `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">現貨 ${p.stock} 件</span>`
+                  isLoadingItem
+                    ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-aurelia-dark text-sky-200 tracking-wider shrink-0">${p.category}</span>
+                       <span class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full animate-pulse">載入中...</span>`
+                    : `${
+                        hasDiscount
+                          ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-rose-600 text-white tracking-wider shrink-0">優惠 ${zhe} 折</span>`
+                          : `<span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-aurelia-dark text-sky-200 tracking-wider shrink-0">${p.category}</span>`
+                      }
+                      ${
+                        soldOut
+                          ? '<span class="text-[11px] font-extrabold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">已結緣</span>'
+                          : `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">現貨 ${p.stock} 件</span>`
+                      }`
                 }
               </div>
 
-              <!-- Crystal Image -->
-              <div data-card-visual="${p.id}" onclick="openCardModal('${p.id}')" class="cursor-pointer mb-3.5 transition group-hover:scale-[1.02]">
-                ${renderCrystalVisual(p, false)}
+              <!-- 首頁細尺寸快速縮圖 -->
+              <div data-card-visual="${p.id}" ${isLoadingItem ? '' : `onclick="openCardModal('${p.id}')"`} class="${isLoadingItem ? 'cursor-wait' : 'cursor-pointer group-hover:scale-[1.02]'} mb-3.5 transition">
+                ${renderCrystalVisual(p, false, idx)}
               </div>
 
-              <!-- Category Pill & Primary Product ID (No Product Name) -->
+              <!-- 編號與分類 -->
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[10px] font-extrabold tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-700">
                   ${p.category}
                 </span>
-                ${p.benefit ? `<span class="text-[10px] font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded-md">${p.benefit}</span>` : ''}
+                ${!isLoadingItem && p.benefit ? `<span class="text-[10px] font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded-md">${p.benefit}</span>` : ''}
               </div>
 
-              <h3 onclick="openCardModal('${p.id}')" class="cursor-pointer text-lg sm:text-xl font-mono font-black text-slate-900 group-hover:text-aurelia-slateblue transition mt-1.5 tracking-tight">
-                ${p.id}
+              <h3 ${isLoadingItem ? '' : `onclick="openCardModal('${p.id}')"`} class="${isLoadingItem ? '' : 'cursor-pointer group-hover:text-aurelia-slateblue'} text-lg sm:text-xl font-mono font-black text-slate-900 transition mt-1.5 tracking-tight">
+                ${isLoadingItem ? '同步目錄中...' : p.id}
               </h3>
 
               ${p.spec ? `<div class="text-xs text-slate-500 font-medium mt-0.5 truncate">${p.spec}</div>` : ''}
             </div>
 
-            <!-- Dual Pricing & Action -->
+            <!-- 價錢與操作區：未同步完成前絕不顯示任何價格數字 -->
             <div class="mt-4 pt-3 border-t border-slate-100 space-y-2.5">
-              <div>
-                ${
-                  hasDiscount
-                    ? `<div class="flex items-center justify-between text-[11px] mb-0.5">
-                         <span class="text-slate-400">原價 <span class="line-through font-semibold">$${orig.toLocaleString()}</span></span>
-                         <span class="text-rose-600 font-extrabold bg-rose-50 px-1.5 py-0.2 rounded">省 $${saveAmount.toLocaleString()}</span>
-                       </div>`
-                    : `<div class="text-[11px] text-slate-400 mb-0.5">結緣價</div>`
-                }
-                <div class="flex items-baseline justify-between">
-                  <div class="flex items-baseline gap-1">
-                    ${hasDiscount ? '<span class="text-[11px] font-extrabold text-rose-600">優惠價</span>' : ''}
-                    <span class="text-lg sm:text-xl font-black ${hasDiscount ? 'text-rose-600' : 'text-slate-900'}">$${sale.toLocaleString()}</span>
-                  </div>
-                  <span class="text-[10px] font-bold text-slate-400">HKD</span>
-                </div>
-              </div>
+              ${
+                isLoadingItem
+                  ? `
+                    <div class="py-2.5 text-center bg-slate-50 rounded-xl border border-slate-200/80">
+                      <span class="text-xs font-bold text-slate-500">正在讀取最新圖片與結緣價...</span>
+                    </div>
+                  `
+                  : `
+                    <div>
+                      ${
+                        hasDiscount
+                          ? `<div class="flex items-center justify-between text-[11px] mb-0.5">
+                               <span class="text-slate-400">原價 <span class="line-through font-semibold">$${orig.toLocaleString()}</span></span>
+                               <span class="text-rose-600 font-extrabold bg-rose-50 px-1.5 py-0.2 rounded">省 $${saveAmount.toLocaleString()}</span>
+                             </div>`
+                          : `<div class="text-[11px] text-slate-400 mb-0.5">結緣價</div>`
+                      }
+                      <div class="flex items-baseline justify-between">
+                        <div class="flex items-baseline gap-1">
+                          ${hasDiscount ? '<span class="text-[11px] font-extrabold text-rose-600">優惠價</span>' : ''}
+                          <span class="text-lg sm:text-xl font-black ${hasDiscount ? 'text-rose-600' : 'text-slate-900'}">${sale > 0 ? `$${sale.toLocaleString()}` : '請 WhatsApp 查詢'}</span>
+                        </div>
+                        ${sale > 0 ? '<span class="text-[10px] font-bold text-slate-400">HKD</span>' : ''}
+                      </div>
+                    </div>
 
-              <div class="flex items-center gap-1.5">
-                <button
-                  onclick="openCardModal('${p.id}')"
-                  class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 active:scale-95 ${
-                    soldOut
-                      ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                      : cartItem
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-aurelia-dark hover:bg-aurelia-slateblue text-white shadow-md shadow-slate-950/10'
-                  }"
-                >
-                  <span>${soldOut ? '已結緣售罄' : cartItem ? `已在購物車 (${cartItem.qty})` : '檢視實物 / 選購'}</span>
-                </button>
-                ${
-                  !soldOut
-                    ? `<button
-                        type="button"
-                        onclick="quickAddToCart('${p.id}')"
-                        title="直接加入購物車"
-                        class="shrink-0 p-2.5 rounded-xl bg-sky-50 hover:bg-aurelia-slateblue text-aurelia-dark hover:text-white border border-sky-200 transition active:scale-90"
+                    <div class="flex items-center gap-1.5">
+                      <button
+                        onclick="openCardModal('${p.id}')"
+                        class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 active:scale-95 ${
+                          soldOut
+                            ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                            : cartItem
+                              ? 'bg-emerald-600 text-white'
+                              : 'bg-aurelia-dark hover:bg-aurelia-slateblue text-white shadow-md shadow-slate-950/10'
+                        }"
                       >
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                        </svg>
-                      </button>`
-                    : ''
-                }
-              </div>
+                        <span>${soldOut ? '已結緣售罄' : cartItem ? `已在購物車 (${cartItem.qty})` : '檢視實物 / 選購'}</span>
+                      </button>
+                      ${
+                        !soldOut && sale > 0
+                          ? `<button
+                              type="button"
+                              onclick="quickAddToCart('${p.id}')"
+                              title="直接加入購物車"
+                              class="shrink-0 p-2.5 rounded-xl bg-sky-50 hover:bg-aurelia-slateblue text-aurelia-dark hover:text-white border border-sky-200 transition active:scale-90"
+                            >
+                              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                              </svg>
+                            </button>`
+                          : ''
+                      }
+                    </div>
+                  `
+              }
             </div>
           </div>
         `;
@@ -903,8 +962,9 @@
     // 5. MODAL, LIGHTBOX ZOOM & CART LOGIC
     // =========================================================================
     function openCardModal(prodId) {
+      if (!isCatalogSynced) return;
       const prod = products.find(p => p.id === prodId);
-      if (!prod) return;
+      if (!prod || prod.isPlaceholder) return;
       activeProduct = prod;
 
       const { orig, sale, hasDiscount, saveAmount, zhe } = getDiscountInfo(prod);
@@ -929,11 +989,14 @@
         specEl.classList.add('hidden');
       }
 
+      // 先以已快取的細圖秒開，同時背景自動升級成 w1600 高清大圖
       document.getElementById('modalVisualPreview').innerHTML = renderCrystalVisual(prod, true);
+      upgradeModalImageToHD();
 
       const discBadge = document.getElementById('modalDiscountBadge');
       const origRow = document.getElementById('modalOrigPriceRow');
       const saleLabel = document.getElementById('modalSaleLabel');
+      const currencyTag = document.getElementById('modalCurrencyTag');
       if (hasDiscount) {
         discBadge.textContent = `限時 ${zhe} 折優惠`;
         origRow.classList.remove('hidden');
@@ -945,13 +1008,22 @@
         origRow.classList.add('hidden');
         saleLabel.classList.add('hidden');
       }
-      document.getElementById('modalSalePrice').textContent = `$${sale.toLocaleString()}`;
+
+      if (sale > 0) {
+        document.getElementById('modalSalePrice').textContent = `$${sale.toLocaleString()}`;
+        currencyTag.classList.remove('hidden');
+      } else {
+        document.getElementById('modalSalePrice').textContent = '請 WhatsApp 查詢';
+        currencyTag.classList.add('hidden');
+      }
 
       const addBtn = document.getElementById('modalAddBtn');
       const stockBadge = document.getElementById('modalStockBadge');
 
-      if (prod.stock <= 0) {
-        stockBadge.innerHTML = `<span class="inline-block text-xs font-extrabold text-slate-600 bg-slate-200 px-2.5 py-1 rounded-lg">此編號已結緣售出</span>`;
+      if (prod.stock <= 0 || sale <= 0) {
+        stockBadge.innerHTML = prod.stock <= 0
+          ? `<span class="inline-block text-xs font-extrabold text-slate-600 bg-slate-200 px-2.5 py-1 rounded-lg">此編號已結緣售出</span>`
+          : `<span class="inline-block text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">歡迎 WhatsApp 查詢詳情</span>`;
         addBtn.disabled = true;
         addBtn.classList.add('opacity-50', 'cursor-not-allowed');
       } else {
@@ -972,21 +1044,10 @@
       activeProduct = null;
     }
 
-    // Lightbox Zoom & Pan
+    // Lightbox Zoom & Pan (全螢幕高清大圖)
     let lbScale = 1, lbTranslateX = 0, lbTranslateY = 0;
     let lbIsDragging = false, lbDragStartX = 0, lbDragStartY = 0;
     let lbInitialPinchDist = null, lbInitialPinchScale = 1;
-
-    function getHighResDriveImage(url) {
-      if (!url) return '';
-      const fileId = extractDriveId(url);
-      if (fileId) {
-        if (imageBase64Cache.has(fileId)) return imageBase64Cache.get(fileId);
-        enqueueDriveImageProxy(fileId);
-        return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1600`;
-      }
-      return String(url).trim();
-    }
 
     function openImageLightbox() {
       if (!activeProduct) return;
@@ -1139,7 +1200,6 @@
       const cartBtn = document.getElementById('headerCartBtn');
       if (!cartBtn) return;
 
-      // 優先鎖定目錄上對應商品卡片的圖片位置，若卡片不在畫面中則退回使用檢視視窗內的圖片座標
       const cardVisualEl = document.querySelector(`[data-card-visual="${prodId}"]`);
       let startRect = null;
       if (cardVisualEl) {
@@ -1189,7 +1249,6 @@
 
       document.body.appendChild(flyer);
 
-      // 計算拋物線弧度控制點，模擬貨品向上拋進購物車的流暢軌跡
       const dx = endX - startX;
       const dy = endY - startY;
       const arcLift = Math.max(90, Math.abs(dx) * 0.22);
@@ -1216,7 +1275,10 @@
     }
 
     function addProductToCartLogic(prod, fallbackRect = null) {
-      if (!prod || prod.stock <= 0) return false;
+      if (!isCatalogSynced || !prod || prod.isPlaceholder || prod.stock <= 0) return false;
+      const { orig, sale } = getDiscountInfo(prod);
+      if (sale <= 0) return false;
+
       const existing = cart.find(i => i.id === prod.id);
       if (existing) {
         if (existing.qty >= prod.stock) {
@@ -1225,7 +1287,6 @@
         }
         existing.qty += 1;
       } else {
-        const { orig, sale } = getDiscountInfo(prod);
         cart.push({
           id: prod.id,
           category: prod.category,
@@ -1247,13 +1308,14 @@
     }
 
     function quickAddToCart(prodId) {
+      if (!isCatalogSynced) return;
       const prod = products.find(p => p.id === prodId);
       if (!prod) return;
       addProductToCartLogic(prod);
     }
 
     function confirmAddCardToCart() {
-      if (!activeProduct || activeProduct.stock <= 0) return;
+      if (!isCatalogSynced || !activeProduct || activeProduct.stock <= 0) return;
       const targetProd = activeProduct;
       const modalPreviewEl = document.getElementById('modalVisualPreview');
       const fallbackRect = modalPreviewEl ? modalPreviewEl.getBoundingClientRect() : null;
@@ -1385,7 +1447,7 @@
       const btn = document.getElementById('submitOrderBtn');
       const origText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = '正在處理訂單並預留編號...';
+      btn.textContent = '正在傳送訂單資料...';
 
       const orderId = `AC-${new Date().toISOString().slice(2, 10).replace(/-/g, '')}-${Math.floor(1000 + Math.random() * 9000)}`;
       const origTotal = cart.reduce((sum, i) => sum + i.originalPrice * i.qty, 0);
@@ -1417,11 +1479,6 @@
           return;
         }
       }
-
-      cart.forEach(item => {
-        const target = products.find(p => p.id === item.id);
-        if (target) target.stock = Math.max(0, target.stock - item.qty);
-      });
 
       const receipt = [
         `====================================`,
@@ -1456,7 +1513,7 @@
       applyFilters();
       btn.disabled = false;
       btn.textContent = origText;
-      showToast(`訂單 ${orderId} 已確認！`);
+      showToast(`訂單 ${orderId} 已送出，請聯絡店主確認及付款！`);
     }
 
     function copyOrderReceipt() {
@@ -1491,11 +1548,11 @@
     }
 
     // =========================================================================
-    // 7. BACKGROUND SYNC WITH GOOGLE APPS SCRIPT (FOLDERS + OTHER IMAGE)
+    // 7. BACKGROUND SYNC WITH GOOGLE APPS SCRIPT
     // =========================================================================
     async function syncCatalogSilently(showManualToast = false) {
       if (!CRYSTAL_CLOUD_ENDPOINT) {
-        if (showManualToast) showToast('請先在 crystal-shop_3.html 填入 CRYSTAL_CLOUD_ENDPOINT 網址！', true);
+        if (showManualToast) showToast('請先填入 CRYSTAL_CLOUD_ENDPOINT 網址！', true);
         return;
       }
       const syncIcon = document.getElementById('syncBtnIcon');
@@ -1516,13 +1573,14 @@
               originalPrice: orig > 0 ? orig : rawSale,
               salePrice: rawSale > 0 ? rawSale : orig,
               imageUrl: p.imageUrl || '',
-              stock: Number(p.stock) || 0
+              stock: Number(p.stock) || 0,
+              isPlaceholder: false
             };
           });
+          isCatalogSynced = true;
 
           document.getElementById('syncStatusBadge').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span><span class="truncate">@aureliacrystal_hk · 共 ${products.length} 件藏品</span>`;
 
-          // Apply Logo & all 5 payment icons (visa, master, payme, fps, alipay) from 'other image' folder
           if (json.imageLinks && typeof json.imageLinks === 'object') {
             const logoUrl = json.imageLinks['logo'];
             if (logoUrl) {
@@ -1530,7 +1588,7 @@
               const logoEl = document.getElementById('brandLogoImg');
               if (newLogoId && logoEl) {
                 logoEl.setAttribute('data-gdrive-id', newLogoId);
-                logoEl.src = `https://drive.google.com/thumbnail?id=${newLogoId}&sz=w400`;
+                logoEl.src = `https://drive.google.com/thumbnail?id=${newLogoId}&sz=w200`;
                 logoEl.classList.remove('hidden');
                 const fb = logoEl.parentElement.querySelector('.fallback-graphic');
                 if (fb) fb.style.display = 'none';
@@ -1538,27 +1596,24 @@
               }
             }
 
-            // Update both Hero Payment Badges and Checkout Payment Buttons
             ['visa', 'master', 'payme', 'fps', 'alipay'].forEach(key => {
               const matchedUrl = json.imageLinks[key];
               if (!matchedUrl) return;
               const newId = extractDriveId(matchedUrl);
               if (!newId) return;
 
-              // Hero payment box
               document.querySelectorAll(`[data-hero-pay="${key}"] img`).forEach(imgEl => {
                 imgEl.setAttribute('data-gdrive-id', newId);
-                imgEl.src = `https://drive.google.com/thumbnail?id=${newId}&sz=w200`;
+                imgEl.src = `https://drive.google.com/thumbnail?id=${newId}&sz=w160`;
                 imgEl.classList.remove('hidden');
                 imgEl.style.display = 'block';
                 const fb = imgEl.parentElement.querySelector('.fallback-graphic');
                 if (fb) fb.style.display = 'none';
               });
 
-              // Cart checkout payment button
               document.querySelectorAll(`[data-icon-key="${key}"] img`).forEach(imgEl => {
                 imgEl.setAttribute('data-gdrive-id', newId);
-                imgEl.src = `https://drive.google.com/thumbnail?id=${newId}&sz=w200`;
+                imgEl.src = `https://drive.google.com/thumbnail?id=${newId}&sz=w160`;
                 imgEl.classList.remove('hidden');
                 imgEl.style.display = 'block';
               });
